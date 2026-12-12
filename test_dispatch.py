@@ -58,6 +58,14 @@ class Dispatch(unittest.TestCase):
         self.assertTrue(r["ack_required"])
         self.assertTrue(r["warning_messages"])
 
+    def test_build_accepts_campaign_main_day_actual_headers(self):
+        text = V3_SAMPLE.replace("Total Actual", "Ngày chính Actual")
+        expected = D.build([V3_SAMPLE], title="T", timepoint="12h")
+        result = D.build([text], title="T", timepoint="12h")
+        self.assertTrue(result["ok"], result["checks"])
+        self.assertEqual(result["facts"], expected["facts"])
+        self.assertEqual(result["out"], expected["out"])
+
     def test_build_routes_brand_monthly(self):
         r = D.build([_brand_monthly_text()])
         self.assertEqual(r["engine"], "brand-monthly")

@@ -14,10 +14,10 @@ NAME = "v3"
 
 SYNONYMS = {
     "ptd": [r"^plan up to date$"],
-    "actual": [r"^total actual$"],
+    "actual": [r"^(?:total|ngày chính) actual$"],
     "gap": [r"^gap am+ount$"],
     "zpct": [r"^%\s*gap vs plan$"],
-    "progresspct": [r"^%\s*total actual$"],
+    "progresspct": [r"^%\s*(?:total|ngày chính) actual$"],
     "runrate": [r"^%\s*required$"],
     "growthpct": [r"^gmv vs\s"],
     "dapct": [r"^da gmv vs\s"],
